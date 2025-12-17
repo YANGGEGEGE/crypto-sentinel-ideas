@@ -1,0 +1,157 @@
+.main-layout {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.main-header {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0 24px;
+  height: 64px;
+  line-height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.main-header .header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.main-header .header-left {
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+
+.main-header .header-left h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* 桌面端导航 */
+.desktop-nav {
+  background: transparent !important;
+  border: none !important;
+}
+
+.desktop-nav .ant-menu-item {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.desktop-nav .ant-menu-item-selected {
+  color: #1890ff !important;
+}
+
+.desktop-nav .ant-menu-item:hover {
+  color: #1890ff !important;
+}
+
+.desktop-nav::after {
+  display: none;
+}
+
+/* 主内容区域 */
+.main-content {
+  flex: 1;
+  overflow: auto;
+  padding-bottom: 70px; /* 为移动端底部导航留空间 */
+}
+
+/* 移动端底部导航 */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0;
+  background: rgba(10, 14, 39, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 1000;
+}
+
+.bottom-menu {
+  display: flex;
+  justify-content: space-around;
+  background: transparent !important;
+  border: none !important;
+  width: 100%;
+}
+
+.bottom-menu .ant-menu-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60px !important;
+  line-height: 1.2 !important;
+  padding: 8px 0 !important;
+  margin: 0 !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.bottom-menu .ant-menu-item-selected {
+  color: #1890ff !important;
+  background: transparent !important;
+}
+
+.bottom-menu .ant-menu-item .anticon {
+  font-size: 22px;
+  margin: 0 0 4px 0;
+}
+
+.bottom-menu .ant-menu-item .ant-menu-title-content {
+  font-size: 12px;
+}
+
+.bottom-menu::after {
+  display: none;
+}
+
+/* 响应式样式 */
+@media (max-width: 768px) {
+  .main-header .header-left h1 {
+    font-size: 18px;
+  }
+
+  .desktop-nav {
+    display: none !important;
+  }
+
+  .mobile-nav {
+    display: block;
+  }
+
+  .main-content {
+    padding-bottom: 70px;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-nav {
+    display: none;
+  }
+
+  .main-content {
+    padding-bottom: 24px;
+  }
+}
+
+/* Safe area for iPhone */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .mobile-nav {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

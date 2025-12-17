@@ -1,0 +1,153 @@
+.dashboard-page {
+  min-height: 100%;
+}
+
+.dashboard-content {
+  padding: 24px;
+}
+
+.main-content {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.top-cards {
+  margin-bottom: 24px;
+}
+
+.futures-container {
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.content-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+}
+
+.status-card,
+.price-card,
+.test-card,
+.guide-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.status-card .ant-card-head-title,
+.price-card .ant-card-head-title,
+.test-card .ant-card-head-title,
+.guide-card .ant-card-head-title {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.price-display {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.price-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.symbol-name {
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.price-value {
+  font-size: 48px;
+  font-weight: 700;
+  color: #52c41a;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-time {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+.price-loading {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.price-loading p {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.test-item {
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+}
+
+.test-item h3 {
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.test-item p {
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 12px;
+}
+
+.test-hint {
+  padding: 12px;
+  background: rgba(24, 144, 255, 0.1);
+  border-left: 3px solid #1890ff;
+  border-radius: 4px;
+  margin-top: 12px;
+}
+
+.guide-list {
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.8;
+}
+
+.guide-list li {
+  margin-bottom: 12px;
+}
+
+.guide-list code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  color: #52c41a;
+}
+
+.guide-list strong {
+  color: #fff;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .dashboard-content {
+    padding: 16px;
+  }
+
+  .content-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .top-cards .ant-card-body {
+    padding: 16px;
+  }
+
+  .status-card .ant-space {
+    flex-wrap: wrap;
+    gap: 16px !important;
+  }
+}

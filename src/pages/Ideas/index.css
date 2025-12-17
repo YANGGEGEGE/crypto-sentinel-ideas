@@ -1,0 +1,191 @@
+.ideas-layout {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+}
+
+.ideas-content {
+  padding: 24px;
+}
+
+.ideas-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ideas-breadcrumb {
+  margin-bottom: 24px;
+}
+
+.ideas-breadcrumb a,
+.ideas-breadcrumb .ant-breadcrumb-link {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.ideas-breadcrumb a:hover {
+  color: #1890ff !important;
+}
+
+.ideas-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.ideas-card .ant-card-body {
+  padding: 32px;
+}
+
+.markdown-content {
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.8;
+}
+
+/* 标题样式 */
+.md-h1 {
+  color: #fff !important;
+  font-size: 32px !important;
+  margin-bottom: 24px !important;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.md-h2 {
+  color: #fff !important;
+  font-size: 24px !important;
+  margin-top: 32px !important;
+  margin-bottom: 16px !important;
+}
+
+.md-h3 {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: 18px !important;
+  margin-top: 24px !important;
+  margin-bottom: 12px !important;
+}
+
+.md-h4 {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 16px !important;
+  margin-top: 16px !important;
+  margin-bottom: 8px !important;
+}
+
+/* 段落样式 */
+.md-paragraph {
+  color: rgba(255, 255, 255, 0.75) !important;
+  margin-bottom: 12px !important;
+}
+
+/* 列表样式 */
+.md-list {
+  color: rgba(255, 255, 255, 0.75);
+  padding-left: 24px;
+  margin-bottom: 16px;
+}
+
+.md-list li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+/* 复选框样式 */
+.md-checkbox {
+  margin-right: 8px;
+  font-size: 14px;
+}
+
+/* 引用块样式 */
+.md-blockquote {
+  margin: 16px 0;
+  padding: 12px 20px;
+  background: rgba(24, 144, 255, 0.1);
+  border-left: 4px solid #1890ff;
+  border-radius: 4px;
+}
+
+.md-blockquote p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 行内代码样式 */
+.md-inline-code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
+  color: #52c41a;
+  font-size: 0.9em;
+}
+
+/* 代码块样式 */
+.md-code-block {
+  margin: 16px 0;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.md-code-block code {
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 分隔线样式 */
+.md-hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 32px 0;
+}
+
+/* 粗体和斜体 */
+.markdown-content strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.markdown-content em {
+  color: rgba(255, 255, 255, 0.85);
+  font-style: italic;
+}
+
+/* 底部提示 */
+.ideas-footer {
+  margin-top: 24px;
+  text-align: center;
+  padding: 16px;
+}
+
+.ideas-footer code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: #52c41a;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .ideas-content {
+    padding: 16px;
+  }
+
+  .ideas-card .ant-card-body {
+    padding: 20px;
+  }
+
+  .md-h1 {
+    font-size: 24px !important;
+  }
+
+  .md-h2 {
+    font-size: 20px !important;
+  }
+
+  .md-h3 {
+    font-size: 16px !important;
+  }
+}
