@@ -5,7 +5,7 @@ import {
   RiseOutlined,
   FallOutlined
 } from '@ant-design/icons';
-import { getFuturesAnalytics } from '@/services/api';
+import { getFuturesAnalytics, AnalyticsData } from '@/services/api';
 import './FuturesPositions.css';
 
 interface PositionData {
@@ -17,24 +17,10 @@ interface PositionData {
   leverage: number;
 }
 
-interface AnalyticsData {
-  success: boolean;
-  totalBalance: number;
-  totalPnl: number;
-  marginBalance: number;
-  positionValue: number;
-  availableBalance: number;
-  marginRatio: number;
-  liquidationDistance: number;
-  positionCount: number;
-  positions: PositionData[];
-  error?: string;
-}
-
 function FuturesPositions() {
   const { data, isLoading, error } = useQuery<AnalyticsData>({
     queryKey: ['futuresAnalytics'],
-    queryFn: getFuturesAnalytics,
+    queryFn: () => getFuturesAnalytics(),
     refetchInterval: 5000, // 每5秒更新
   });
 

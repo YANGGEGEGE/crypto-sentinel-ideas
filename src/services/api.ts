@@ -26,14 +26,38 @@ api.interceptors.response.use(
   },
 );
 
+// 类型定义
+export interface HealthData {
+  status: string;
+  uptime: number;
+}
+
+export interface MonitorStatus {
+  isMonitoring: boolean;
+  connectedSymbols: string[];
+}
+
+export interface AnalyticsData {
+  success: boolean;
+  error?: string;
+  totalBalance: number;
+  totalPnl: number;
+  marginBalance: number;
+  availableBalance: number;
+  positionValue: number;
+  marginRatio: number;
+  positionCount: number;
+  positions: any[];
+}
+
 // Health Check
-export const getHealth = () => api.get('/health');
+export const getHealth = (): Promise<HealthData> => api.get('/health');
 
 // 获取系统信息
 export const getInfo = () => api.get('/info');
 
 // 监控相关
-export const getMonitorStatus = () => api.get('/monitor/status');
+export const getMonitorStatus = (): Promise<MonitorStatus> => api.get('/monitor/status');
 export const getCurrentPrices = () => api.get('/monitor/prices');
 export const startMonitoring = (symbols: string[]) => 
   api.post('/monitor/start', { symbols });
@@ -46,7 +70,7 @@ export const sendTestAlert = (message?: string) =>
 // 合约相关
 export const getFuturesPositions = () => api.get('/monitor/futures/positions');
 export const getFuturesStatus = () => api.get('/monitor/futures/status');
-export const getFuturesAnalytics = () => api.get('/monitor/futures/analytics');
+export const getFuturesAnalytics = (): Promise<AnalyticsData> => api.get('/monitor/futures/analytics');
 export const startFuturesMonitoring = () => api.post('/monitor/futures/start');
 export const stopFuturesMonitoring = () => api.post('/monitor/futures/stop');
 

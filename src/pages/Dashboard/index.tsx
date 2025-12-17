@@ -1,7 +1,7 @@
 import { Layout, Card, Statistic, Button, Space, message, Tag } from 'antd';
 import { BellOutlined } from '@ant-design/icons';
 import { useQuery } from '@tanstack/react-query';
-import { getHealth, getMonitorStatus, sendTestAlert } from '@/services/api';
+import { getHealth, getMonitorStatus, sendTestAlert, HealthData, MonitorStatus } from '@/services/api';
 import FuturesPositions from '@/components/FuturesPositions';
 import './index.css';
 
@@ -11,16 +11,16 @@ function Dashboard() {
   const [messageApi, contextHolder] = message.useMessage();
 
   // 获取健康状态
-  const { data: healthData } = useQuery({
+  const { data: healthData } = useQuery<HealthData>({
     queryKey: ['health'],
-    queryFn: getHealth,
+    queryFn: () => getHealth(),
     refetchInterval: 5000,
   });
 
   // 获取监控状态
-  const { data: monitorStatus } = useQuery({
+  const { data: monitorStatus } = useQuery<MonitorStatus>({
     queryKey: ['monitorStatus'],
-    queryFn: getMonitorStatus,
+    queryFn: () => getMonitorStatus(),
     refetchInterval: 2000,
   });
 
